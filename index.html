@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SVGizer</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // aplicar tema antes de pintar para evitar parpadeo
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('svgizer-theme'); } catch (e) {}
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body data-mode-ui="auto">
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 18C4 9 9 4 18 4h2v2h-2C10.3 6 6 10.3 6 18v2H4z"/><circle cx="19" cy="5" r="2.2" fill="currentColor"/><circle cx="5" cy="19" r="2.2" fill="currentColor"/></svg>
+      <span>SVGizer</span>
+    </div>
+    <div class="top-actions">
+      <button id="langBtn" class="chip" title="Idioma / Language">EN</button>
+      <button id="themeBtn" class="chip icon" title="Tema">
+        <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel">
+      <label id="drop" class="drop">
+        <input id="file" type="file" accept="image/*" hidden>
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0-4 4m4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+        <strong data-i18n="dropTitle">Cargar imagen</strong>
+        <small data-i18n="dropHint">Arrastrá, hacé clic o pegá (Ctrl+V)</small>
+        <small id="fileName" class="file-name"></small>
+      </label>
+
+      <section class="group">
+        <h3 data-i18n="presetTitle">Preset</h3>
+        <div class="presets" id="presets">
+          <button class="chip" data-preset="logo" data-i18n="presetLogo">Logo nítido</button>
+          <button class="chip" data-preset="lineart" data-i18n="presetLine">Line art</button>
+          <button class="chip" data-preset="jpg" data-i18n="presetJpg">JPG ruidoso</button>
+        </div>
+      </section>
+
+      <section class="group">
+        <h3 data-i18n="modeTitle">Colores</h3>
+        <div class="seg" id="mode">
+          <button data-mode="black" data-i18n="modeBlack">Negro</button>
+          <button data-mode="two" data-i18n="modeTwo">2 colores</button>
+          <button data-mode="auto" class="on" data-i18n="modeAuto">Auto</button>
+        </div>
+
+        <div class="ctl only-auto">
+          <div class="ctl-head"><span data-i18n="colorCount">Cantidad de colores</span><output id="colorsOut"></output></div>
+          <input type="range" id="colors" min="1" max="1" value="1" step="1">
+          <small class="hint" id="detectedHint"></small>
+        </div>
+
+        <div class="ctl only-color">
+          <div class="ctl-head"><span data-i18n="colorTol">Tolerancia de color</span><output id="tolOut"></output></div>
+          <input type="range" id="tol" min="4" max="50" value="16" step="1">
+          <small class="hint" data-i18n="colorTolHint">Más alto = fusiona colores parecidos</small>
+        </div>
+
+        <div class="ctl only-black">
+          <div class="ctl-head"><span data-i18n="threshold">Umbral</span><output id="thrOut"></output></div>
+          <input type="range" id="thr" min="1" max="254" value="128" step="1">
+        </div>
+
+        <label class="switch only-black"><input type="checkbox" id="invert"><span data-i18n="invert">Invertir (claro sobre oscuro)</span></label>
+
+        <div class="only-color bg-row">
+          <label class="switch"><input type="checkbox" id="removeBg" checked><span data-i18n="removeBg">Quitar fondo</span></label>
+          <div class="bg-info">
+            <span id="bgState" class="hint"></span>
+            <button id="bgAuto" class="link" hidden data-i18n="bgAutoBtn">volver a automático</button>
+          </div>
+        </div>
+
+        <div class="only-color">
+          <div id="swatches" class="swatches"></div>
+          <small class="hint" data-i18n="swatchHint">Clic en un color para ocultarlo del SVG</small>
+        </div>
+      </section>
+
+      <section class="group">
+        <h3 data-i18n="curvesTitle">Curvas</h3>
+        <div class="ctl">
+          <div class="ctl-head"><span data-i18n="smooth">Suavizado</span><output id="smoothOut"></output></div>
+          <input type="range" id="smooth" min="0" max="1.33" value="1" step="0.01">
+          <small class="hint" data-i18n="smoothHint">Bajo = más esquinas, alto = más curvas</small>
+        </div>
+        <div class="ctl">
+          <div class="ctl-head"><span data-i18n="curveTol">Tolerancia de curva</span><output id="ctolOut"></output></div>
+          <input type="range" id="ctol" min="0" max="1.5" value="0.2" step="0.05">
+          <small class="hint" data-i18n="curveTolHint">Más alto = menos nodos, menos fiel</small>
+        </div>
+        <div class="ctl">
+          <div class="ctl-head"><span data-i18n="speckle">Eliminar manchas</span><output id="speckOut"></output></div>
+          <input type="range" id="speck" min="0" max="200" value="6" step="1">
+          <small class="hint" data-i18n="speckleHint">Ignora islas menores a N px²</small>
+        </div>
+        <div class="ctl">
+          <div class="ctl-head"><span data-i18n="cleanup">Limpieza previa</span><output id="cleanOut"></output></div>
+          <input type="range" id="clean" min="0" max="4" value="0" step="0.5">
+          <small class="hint" data-i18n="cleanupHint">Suaviza ruido de JPG antes de trazar</small>
+        </div>
+      </section>
+
+      <section class="group">
+        <h3 data-i18n="exportTitle">Exportar</h3>
+        <label class="switch"><input type="checkbox" id="useMm"><span data-i18n="useMm">Tamaño en mm</span></label>
+        <div class="mm-row" id="mmRow">
+          <label><span data-i18n="widthMm">Ancho</span>
+            <input type="number" id="mmW" min="1" max="10000" step="0.1" value="100"> mm</label>
+          <span class="hint" id="mmH"></span>
+        </div>
+      </section>
+
+      <div id="warn" class="warn" hidden></div>
+
+      <section class="group actions">
+        <button id="download" class="primary" disabled data-i18n="download">Descargar SVG</button>
+        <button id="copy" class="ghost" disabled data-i18n="copy">Copiar SVG</button>
+        <button id="reset" class="link center" data-i18n="reset">Restablecer ajustes</button>
+      </section>
+    </aside>
+
+    <section class="viewer">
+      <div class="panes">
+        <div class="pane" data-pane="src">
+          <span class="pane-label" data-i18n="original">Original</span>
+          <span class="pane-tip only-color" data-i18n="pickTip">Clic para elegir el fondo</span>
+          <div class="stage"><img id="srcImg" alt=""></div>
+        </div>
+        <div class="pane" data-pane="out">
+          <span class="pane-label">SVG</span>
+          <div class="stage" id="outStage"></div>
+          <div id="busy" class="busy" hidden><span class="spinner"></span></div>
+        </div>
+        <div id="empty" class="empty">
+          <p data-i18n="emptyMsg">Cargá una imagen para empezar</p>
+        </div>
+      </div>
+      <footer class="statusbar">
+        <div class="stats" id="stats"></div>
+        <div class="zoom">
+          <button id="zoomOut" class="chip" title="-">−</button>
+          <span id="zoomPct">100%</span>
+          <button id="zoomIn" class="chip" title="+">+</button>
+          <button id="zoomFit" class="chip" data-i18n="fit">Ajustar</button>
+          <label class="switch tiny"><input type="checkbox" id="outline"><span data-i18n="outline">Solo curvas</span></label>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="js/potrace.js"></script>
+  <script src="js/imaging.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
