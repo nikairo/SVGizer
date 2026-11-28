@@ -1,4 +1,12 @@
 /*
+ * SPDX-License-Identifier: GPL-2.0-only
+ * SVGizer - Copyright (C) 2026 nikairo
+ *
+ * Este programa es software libre: puede redistribuirlo y/o modificarlo bajo los
+ * términos de la Licencia Pública General GNU versión 2. Se distribuye SIN NINGUNA
+ * GARANTÍA. Ver el archivo LICENSE para más detalles.
+ */
+/*
  * Análisis de imagen: limpieza, detección de colores, fondo y máscaras por color.
  * Sin dependencias del DOM: se ejecuta en el Web Worker (o en el hilo principal como respaldo).
  */

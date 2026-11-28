@@ -1,3 +1,11 @@
+/*
+ * SPDX-License-Identifier: GPL-2.0-only
+ * SVGizer - Copyright (C) 2026 nikairo
+ *
+ * Este programa es software libre: puede redistribuirlo y/o modificarlo bajo los
+ * términos de la Licencia Pública General GNU versión 2. Se distribuye SIN NINGUNA
+ * GARANTÍA. Ver el archivo LICENSE para más detalles.
+ */
 (function () {
   'use strict';
 
@@ -26,7 +34,8 @@
       warnPhoto: 'La imagen tiene muchos colores ({n}), ¿es una foto? Se limitó a 16. Para fotos conviene el modo Negro o pocos colores.',
       warnNodes: 'Muchos nodos ({n}). Fusion puede ir lento: subí "Tolerancia de curva" o "Eliminar manchas".',
       warnEmpty: 'No quedó ninguna forma. Revisá el umbral, los colores ocultos o "Quitar fondo".',
-      error: 'Error al procesar: {e}', theme: 'Tema claro/oscuro'
+      error: 'Error al procesar: {e}', theme: 'Tema claro/oscuro',
+      source: 'código fuente', legalNoWarranty: 'Software libre, sin ninguna garantía.', legalBasedOn: 'Trazado basado en'
     },
     en: {
       dropTitle: 'Load image', dropHint: 'Drag, click or paste (Ctrl+V)',
@@ -51,7 +60,8 @@
       warnPhoto: 'The image has many colors ({n}) — is it a photo? Limited to 16. For photos use Black mode or few colors.',
       warnNodes: 'Lots of nodes ({n}). Fusion may get slow: raise "Curve tolerance" or "Remove specks".',
       warnEmpty: 'No shapes left. Check the threshold, hidden colors or "Remove background".',
-      error: 'Processing error: {e}', theme: 'Light/dark theme'
+      error: 'Processing error: {e}', theme: 'Light/dark theme',
+      source: 'source code', legalNoWarranty: 'Free software, with absolutely no warranty.', legalBasedOn: 'Tracing based on'
     }
   };
 

@@ -73,4 +73,32 @@ e imágenes de entrada mayores a 12000 px por lado.
 - `js/engine.js`: pipeline completo + Web Worker con respaldo
 - `js/app.js`: interfaz, ajustes, visor, exportación
 
-Motor de trazado basado en Potrace de Peter Selinger (GPL).
+## Licencia
+
+SVGizer — Copyright (C) 2026 nikairo
+
+Este programa es software libre: puede redistribuirlo y/o modificarlo bajo los términos de la
+**Licencia Pública General GNU, versión 2** (GPL-2.0-only), publicada por la Free Software Foundation.
+El texto completo está en [LICENSE](LICENSE).
+
+Se distribuye con la esperanza de que sea útil, pero **SIN NINGUNA GARANTÍA**; ni siquiera la garantía
+implícita de COMERCIABILIDAD o IDONEIDAD PARA UN PROPÓSITO PARTICULAR.
+
+### Componentes de terceros
+
+| Componente | Autor | Licencia | Uso |
+| --- | --- | --- | --- |
+| [Potrace](https://potrace.sourceforge.net) | Copyright (C) 2001-2019 Peter Selinger | GPL v2 o posterior | Algoritmo de trazado; `js/potrace.js` es un trabajo derivado |
+| [potrace (port JS)](https://github.com/kilobtye/potrace) | kilobtye | GPL-2.0 | Referencia para la estructura del port en JavaScript |
+
+`js/potrace.js` fue modificado respecto de esas fuentes (ver el encabezado del archivo, con fecha y
+descripción de los cambios). El proyecto se publica como GPL-2.0-only para ser compatible con ambas.
+
+No se usan otras librerías, fuentes ni recursos externos.
+
+### Archivos SVG generados
+
+Los SVG que produce la herramienta son el resultado de procesar **tus** imágenes y no contienen código
+de este programa, por lo que la GPL no se aplica a ellos: son tuyos y podés usarlos libremente
+(incluso con fines comerciales). Tené en cuenta que los derechos sobre la imagen original
+(por ejemplo, un logo de terceros) siguen siendo de su titular.

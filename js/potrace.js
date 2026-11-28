@@ -1,9 +1,26 @@
 /*
- * Potrace en JavaScript puro.
- * Basado en el algoritmo de Peter Selinger (potrace, GPL) y en el port JS de kilobtye.
- * Entrada: máscara binaria (Uint8Array w*h, 1 = relleno). Salida: string "d" de un path SVG.
+ * SPDX-License-Identifier: GPL-2.0-only
  *
- * Se define como función autocontenida para poder inyectarla también en el Web Worker.
+ * SVGizer - Potrace en JavaScript puro.
+ *
+ * Trabajo derivado de:
+ *   - Potrace, Copyright (C) 2001-2019 Peter Selinger
+ *     https://potrace.sourceforge.net  (GPL, versión 2 o posterior)
+ *   - el port a JavaScript de Potrace de kilobtye
+ *     https://github.com/kilobtye/potrace  (GPL-2.0)
+ *
+ * Modificaciones: Copyright (C) 2026 nikairo
+ *   2026-11-28: reescrito como módulo autocontenido (inyectable en un Web Worker),
+ *   entrada por máscara binaria, salida SVG escalada con conteo de nodos,
+ *   filtro de manchas por área absoluta.
+ *
+ * Este programa es software libre: puede redistribuirlo y/o modificarlo bajo los
+ * términos de la Licencia Pública General GNU versión 2, publicada por la
+ * Free Software Foundation. Se distribuye con la esperanza de que sea útil, pero
+ * SIN NINGUNA GARANTÍA; ni siquiera la garantía implícita de COMERCIABILIDAD o
+ * IDONEIDAD PARA UN PROPÓSITO PARTICULAR. Ver el archivo LICENSE para más detalles.
+ *
+ * Entrada: máscara binaria (Uint8Array w*h, 1 = relleno). Salida: string "d" de un path SVG.
  */
 function PotraceModule(global) {
   'use strict';

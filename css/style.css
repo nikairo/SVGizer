@@ -1,3 +1,11 @@
+/*
+ * SPDX-License-Identifier: GPL-2.0-only
+ * SVGizer - Copyright (C) 2026 nikairo
+ *
+ * Este programa es software libre: puede redistribuirlo y/o modificarlo bajo los
+ * términos de la Licencia Pública General GNU versión 2. Se distribuye SIN NINGUNA
+ * GARANTÍA. Ver el archivo LICENSE para más detalles.
+ */
 :root {
   --bg: #f4f5f7;
   --panel: #ffffff;
@@ -141,6 +149,11 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 2px 0; }
 }
 
 .actions { margin-top: auto; gap: 8px; }
+.legal {
+  display: flex; flex-direction: column; gap: 2px; padding-top: 10px; border-top: 1px solid var(--line);
+  font-size: 11px; color: var(--muted); text-align: center;
+}
+.legal a { color: var(--muted); }
 .primary, .ghost { border-radius: 9px; padding: 10px; font-weight: 600; border: 1px solid transparent; }
 .primary { background: var(--accent); color: var(--accent-text); }
 .ghost { background: transparent; border-color: var(--line); }

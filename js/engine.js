@@ -1,4 +1,12 @@
 /*
+ * SPDX-License-Identifier: GPL-2.0-only
+ * SVGizer - Copyright (C) 2026 nikairo
+ *
+ * Este programa es software libre: puede redistribuirlo y/o modificarlo bajo los
+ * términos de la Licencia Pública General GNU versión 2. Se distribuye SIN NINGUNA
+ * GARANTÍA. Ver el archivo LICENSE para más detalles.
+ */
+/*
  * Motor de vectorización: corre dentro de un Web Worker para no congelar la interfaz.
  * El worker se arma con un Blob a partir de las funciones-módulo, así funciona también
  * abriendo index.html directo (file://). Si el navegador no permite el worker, se usa
